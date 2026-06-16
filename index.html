@@ -2,7 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BLDS 2015">
 <title>Luyện thi BLDS 2015 · Ôn tập chủ động</title>
 <style>
   :root{
@@ -14,16 +18,18 @@
     --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     --r:14px;
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(122,31,31,.12)}
   html,body{margin:0}
   body{background:var(--paper);color:var(--ink);font-family:var(--sans);
-    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
     background-image:radial-gradient(circle at 12% -10%,#fbf7ef 0,transparent 45%);}
-  .wrap{max-width:860px;margin:0 auto;padding:0 18px 90px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px calc(90px + env(safe-area-inset-bottom))}
 
   /* Header */
   header{position:sticky;top:0;z-index:30;background:rgba(244,239,230,.93);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+    padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
   .bar{max-width:860px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:14px}
   .seal{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
     border:2px solid var(--maroon);color:var(--maroon);font-family:var(--serif);font-weight:700;
@@ -168,6 +174,12 @@
     h1{font-size:25px} .qtext,.face .qt{font-size:19px}
     .modes{grid-template-columns:1fr} .stat-grid{grid-template-columns:1fr 1fr}
     .bar{gap:9px} .brand .t{font-size:15px}
+    .chip{padding:9px 14px;font-size:14px}
+    .seg button{padding:11px 15px;font-size:14px}
+    .btn{padding:13px 20px}
+    .btn.sm{padding:10px 15px;font-size:15px}
+    .opt{padding:13px 14px}
+    .panel{padding:16px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important} .fcard{transition:none!important}
